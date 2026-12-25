@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple JavaScript Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+        }
+
+        .calculator {
+            width: 260px;
+            margin: 30px auto;
+            padding: 16px;
+            background: #202938;
+            border-radius: 12px;
+        }
+
+        #screen {
+            width: 100%;
+            height: 45px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            padding: 8px;
+            text-align: right;
+            font-size: 22px;
+        }
+
+        .keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+        }
+
+        button {
+            height: 45px;
+            font-size: 18px;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #c7e2f5;
+        }
+
+        .operator {
+            background: #ffb84d;
+        }
+
+        .equal {
+            background: #48c78e;
+        }
+
+        .clear {
+            background: #ff7777;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <input id="screen" type="text" value="0" readonly>
+
+        <div class="keys">
+            <button class="clear" onclick="clearScreen()">AC</button>
+            <button class="operator" onclick="chooseOperator('/')">÷</button>
+            <button class="operator" onclick="chooseOperator('*')">×</button>
+            <button class="operator" onclick="chooseOperator('-')">−</button>
+
+            <button onclick="enterNumber('7')">7</button>
+            <button onclick="enterNumber('8')">8</button>
+            <button onclick="enterNumber('9')">9</button>
+            <button class="operator" onclick="chooseOperator('+')">+</button>
+
+            <button onclick="enterNumber('4')">4</button>
+            <button onclick="enterNumber('5')">5</button>
+            <button onclick="enterNumber('6')">6</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+            <button onclick="enterNumber('1')">1</button>
+            <button onclick="enterNumber('2')">2</button>
+            <button onclick="enterNumber('3')">3</button>
+            <button onclick="enterNumber('0')">0</button>
+        </div>
+    </div>
+
+    <script>
+        let firstNumber = "";
+        let operator = "";
+        let waitingForSecondNumber = false;
+
+        function enterNumber(number) {
+            const screen = document.getElementById("screen");
+
+            if (waitingForSecondNumber) {
+                screen.value = number;
+                waitingForSecondNumber = false;
+            } else {
+                screen.value = screen.value === "0"
+                    ? number
+                    : screen.value + number;
+            }
+        }
+
+        function chooseOperator(selectedOperator) {
+            firstNumber = Number(document.getElementById("screen").value);
+            operator = selectedOperator;
+            waitingForSecondNumber = true;
+        }
+
+        function calculate() {
+            const secondNumber = Number(document.getElementById("screen").value);
+            let result;
+
+            if (operator === "/" && secondNumber === 0) {
+                document.getElementById("screen").value = "Cannot divide by zero";
+                firstNumber = "";
+                operator = "";
+                waitingForSecondNumber = false;
+                return;
+            } else {
+                switch (operator) {
+                    case "+":
+                        result = firstNumber + secondNumber;
+                        break;
+
+                    case "-":
+                        result = firstNumber - secondNumber;
+                        break;
+
+                    case "*":
+                        result = firstNumber * secondNumber;
+                        break;
+
+                    case "/":
+                        result = firstNumber / secondNumber;
+                        break;
+
+                    default:
+                        result = secondNumber;
+                }
+            }
+
+            document.getElementById("screen").value = result;
+            firstNumber = result;
+            operator = "";
+            waitingForSecondNumber = false;
+        }
+
+        function clearScreen() {
+            document.getElementById("screen").value = "0";
+            firstNumber = "";
+            operator = "";
+            waitingForSecondNumber = false;
+        }
+    </script>
+</body>
+</html>
